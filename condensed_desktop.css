@@ -57,6 +57,21 @@
   
   /* button */
   --btn-padding: var(--spacing-sm) var(--spacing-md);
+  --btn-text: #444;
+  --btn-border: var(--border-color);
+  --btn-bg-top: #fff;
+  --btn-bg-mid: #ddd;
+  --btn-bg-bottom: #bbb;
+  --btn-hover-top: #fff;
+  --btn-hover-mid: #ebebeb;
+  --btn-hover-bottom: #d2d2d2;
+  --btn-active-top: #cfcfcf;
+  --btn-active-mid: #e2e2e2;
+  --btn-active-bottom: #ececec;
+  --btn-shadow: rgba(0, 0, 0, 0.12);
+  --btn-active-shadow: rgba(0, 0, 0, 0.25);
+  --focus-ring: var(--color-accent);
+  --focus-ring-on-accent: var(--color-white);
 }
 
 html,
@@ -140,6 +155,33 @@ textarea {
   margin: 0;
 
   padding: 1rem;
+}
+
+#main input[type="text"],
+#main input[type="password"],
+#main input[type="email"],
+#main input[type="number"],
+#main input[type="search"],
+#main input[type="url"],
+#main input[type="date"],
+#main input[type="datetime-local"],
+#main select {
+  border-radius: var(--border-radius);
+  box-sizing: border-box;
+  font-size: var(--font-size-sm);
+  line-height: 1.3;
+  padding: var(--btn-padding);
+}
+
+#main select {
+  -webkit-appearance: menulist-button;
+  appearance: menulist-button;
+  background-color: var(--color-white);
+  border: 1px solid var(--border-color);
+}
+
+#main textarea {
+  border-radius: var(--border-radius);
 }
 
 /* help icon */
@@ -277,12 +319,13 @@ form .notice, form ul.notes {
 #main .actions input[type="submit"],
 #main ul li a.showme,
 #main ul li fieldset p span a {
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--btn-border);
   border-radius: var(--border-radius);
   background: unset;
-  background-image: linear-gradient(#fff 2%,#ddd 95%,#bbb 100%);
+  background-image: linear-gradient(var(--btn-bg-top) 2%, var(--btn-bg-mid) 95%, var(--btn-bg-bottom) 100%);
   background-size: cover;
   background-repeat: no-repeat;
+  box-shadow: 0 1px 2px var(--btn-shadow);
   cursor: pointer;
   font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
   font-size: var(--font-size-sm);
@@ -294,10 +337,12 @@ form .notice, form ul.notes {
 }
 
 #main .actions ul li a:not(.selected, .current):hover,
-#main .actions ul li form input:not(.selected, .current):hover,
+#main .actions li button:not(.selected, .current):hover,
+#main .actions li form input:not(.selected, .current):hover,
+#main .actions li form button:not(.selected, .current):hover,
 #main .actions li input:not(.selected, .current):hover,
 #main .actions li span.current:not(.selected, .current):hover,
-#main .actions ul li span:not(.selected, .current):hover,
+#main .actions ul li:not(:has(a.rss)) span:not(.selected, .current):hover,
 #main .actions ul li span.current:not(.selected, .current):hover,
 #main .actions li span.unread:not(.selected, .current):hover,
 #main .actions li span.replied:not(.selected, .current):hover,
@@ -307,11 +352,89 @@ form .notice, form ul.notes {
 #main ol.actions li a:not(.selected, .current):hover,
 #main .actions li label:not(.selected, .current):hover,
 #main dd form input:not(.selected, .current):hover,
-#main .filters .submit input:hover,
-#main p.submit input:hover,
-#main legend a.action:hover {
-  color: var(--color-accent);
-  box-shadow: inset 2px 2px 2px var(--color-gray-dark);
+#main .filters .submit input:not(.selected, .current):hover,
+#main p.submit input:not(.selected, .current):hover,
+#main legend a.action:not(.selected, .current):hover,
+#main .actions input[type="submit"]:not(.selected, .current):hover,
+#main ul li a.showme:not(.selected, .current):hover,
+#main ul li fieldset p span a:not(.selected, .current):hover,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions a:not(.selected, .current):hover,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions input:not(.selected, .current):hover,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions button:not(.selected, .current):hover,
+#main form#work-form .actions a:not(.selected, .current):hover,
+#main form#work-form .actions input:not(.selected, .current):hover,
+#main form#work-form .actions button:not(.selected, .current):hover,
+#header #search input.button:hover {
+  background-image: linear-gradient(var(--btn-hover-top) 2%, var(--btn-hover-mid) 95%, var(--btn-hover-bottom) 100%);
+  color: var(--btn-text);
+}
+
+#main .actions ul li a:not(.selected, .current):active,
+#main .actions li button:not(.selected, .current):active,
+#main .actions li form input:not(.selected, .current):active,
+#main .actions li form button:not(.selected, .current):active,
+#main .actions li input:not(.selected, .current):active,
+#main .actions li span.current:not(.selected, .current):active,
+#main .actions ul li:not(:has(a.rss)) span:not(.selected, .current):active,
+#main .actions ul li span.current:not(.selected, .current):active,
+#main .actions li span.unread:not(.selected, .current):active,
+#main .actions li span.replied:not(.selected, .current):active,
+#main ul.actions li a:not(.selected, .current):active,
+#main ul.actions li form input:not(.selected, .current):active,
+#main p.actions a:not(.selected, .current):active,
+#main ol.actions li a:not(.selected, .current):active,
+#main .actions li label:not(.selected, .current):active,
+#main dd form input:not(.selected, .current):active,
+#main .filters .submit input:not(.selected, .current):active,
+#main p.submit input:not(.selected, .current):active,
+#main legend a.action:not(.selected, .current):active,
+#main .actions input[type="submit"]:not(.selected, .current):active,
+#main ul li a.showme:not(.selected, .current):active,
+#main ul li fieldset p span a:not(.selected, .current):active,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions a:not(.selected, .current):active,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions input:not(.selected, .current):active,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions button:not(.selected, .current):active,
+#main form#work-form .actions a:not(.selected, .current):active,
+#main form#work-form .actions input:not(.selected, .current):active,
+#main form#work-form .actions button:not(.selected, .current):active,
+#header #search input.button:active {
+  background-image: linear-gradient(var(--btn-active-top) 2%, var(--btn-active-mid) 95%, var(--btn-active-bottom) 100%);
+  box-shadow: inset 0 1px 3px var(--btn-active-shadow);
+  color: var(--btn-text);
+}
+
+#main .actions ul li a:focus-visible,
+#main .actions li button:focus-visible,
+#main .actions li form input:focus-visible,
+#main .actions li form button:focus-visible,
+#main .actions li input:focus-visible,
+#main .actions li span.current:focus-visible,
+#main .actions ul li:not(:has(a.rss)) span:focus-visible,
+#main .actions ul li span.current:focus-visible,
+#main .actions li span.unread:focus-visible,
+#main .actions li span.replied:focus-visible,
+#main ul.actions li a:focus-visible,
+#main ul.actions li form input:focus-visible,
+#main p.actions a:focus-visible,
+#main ol.actions li a:focus-visible,
+#main .actions li label:focus-visible,
+#main dd form input:focus-visible,
+#main .filters .submit input:focus-visible,
+#main p.submit input:focus-visible,
+#main legend a.action:focus-visible,
+#main .actions input[type="submit"]:focus-visible,
+#main ul li a.showme:focus-visible,
+#main ul li fieldset p span a:focus-visible,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions a:focus-visible,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions input:focus-visible,
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions button:focus-visible,
+#main form#work-form .actions a:focus-visible,
+#main form#work-form .actions input:focus-visible,
+#main form#work-form .actions button:focus-visible,
+#header #search input.button:focus-visible {
+  color: var(--btn-text);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 /* "current" button */
@@ -669,6 +792,21 @@ form .notice, form ul.notes {
   white-space: nowrap;
 }
 
+#header #search input.button {
+  background: unset;
+  background-image: linear-gradient(var(--btn-bg-top) 2%, var(--btn-bg-mid) 95%, var(--btn-bg-bottom) 100%);
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--border-radius);
+  box-shadow: 0 1px 2px var(--btn-shadow);
+  color: var(--btn-text);
+}
+
+#header #search input.button:focus-visible {
+  outline-color: var(--focus-ring-on-accent);
+}
+
 /* search bar tooltip */
 .search input:focus + [role="tooltip"] {
   display: none;
@@ -972,6 +1110,11 @@ form .notice, form ul.notes {
   float: none;
 }
 
+#main:is(.works-index, .bookmarks-index):not(.filtered) > .index.group {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
 #main:is(.works-index, .bookmarks-index) ol.pagination {
   display: flex;
   flex-direction: row;
@@ -1197,31 +1340,131 @@ form .notice, form ul.notes {
 
 /* bookmark notes */
 #main ol.bookmark.index.group .user.module.group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+
+  background-color: var(--color-gray-lightest);
+  border: 1px solid var(--color-gray);
+  border-radius: var(--border-radius);
+  box-sizing: border-box;
   font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
   font-size: 0.95rem;
-  margin: 0.5rem 0;
-  padding: 1rem;
-  text-align: justify;
+  margin: var(--spacing-sm) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: left;
 
   clear: none;
 }
 
 #main ol.bookmark.index.group .user.module.group h5 {
+  order: 1;
+
   font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
   font-size: 0.95rem;
   margin: 0;
 }
 
-#main ol.bookmark.index.group .user.module.group h6.meta {
+#main ol.bookmark.index.group .user.module.group p.datetime {
+  order: 2;
+
+  color: var(--color-gray-darkest);
+  font-size: var(--font-size-xs);
+  margin: 0 0 0 auto;
+
+  position: static;
+}
+
+#main ol.bookmark.index.group .user.module.group::after {
+  content: '';
   display: block;
-  font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
-  font-weight: bold;
-  margin: 0.75rem 0 0.25rem;
-  text-transform: uppercase;
+  order: 3;
+  flex: 0 0 100%;
+
+  clear: none;
+
+  height: 0;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.actions {
+  order: 7;
+  flex: 0 0 100%;
+  justify-content: flex-end;
+
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.actions li {
+  margin: 0;
+  padding: 0;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.actions li + li::before {
+  content: '·';
+  margin: 0 var(--spacing-sm);
+  opacity: 0.5;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.actions li a {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: var(--font-size-sm);
+  margin: 0;
+  padding: 0;
+  text-decoration: underline;
 }
 
 #main ol.bookmark.index.group .user.module.group blockquote.userstuff.notes {
-  margin: 1rem 0 0;
+  order: 4;
+  flex: 0 0 100%;
+
+  border-left: 3px solid var(--color-gray-medium);
+  box-sizing: border-box;
+  margin: var(--spacing-sm) 0 0;
+  padding: var(--spacing-xs) 0 var(--spacing-xs) var(--spacing-md);
+}
+
+#main ol.bookmark.index.group .user.module.group h6.meta {
+  order: 5;
+
+  display: block;
+  font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  margin: var(--spacing-sm) var(--spacing-sm) 0 0;
+  text-transform: none;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.meta,
+#main ol.bookmark.index.group .user.module.group p.notice {
+  order: 6;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.meta {
+  flex: 1 1 0;
+
+  background: none;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+
+  min-width: 50%;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.meta::after {
+  content: none;
+}
+
+#main ol.bookmark.index.group .user.module.group p.notice {
+  flex: 0 0 100%;
+
+  margin: var(--spacing-sm) 0 0;
 }
 /* #endregion END BOOKMARK SPECIFIC RULES */
 
@@ -1350,10 +1593,13 @@ form .notice, form ul.notes {
 }
 
 #inner:has(#dashboard) #main form.filters {
+  overflow-y: auto;
+
   position: sticky;
   top: 0.5rem;
 
   width: 25%;
+  max-height: 95vh;
 }
 
 /* user stats page */
@@ -1522,11 +1768,12 @@ form.inbox#inbox-form {
 #main form#work-form .actions a,
 #main form#work-form .actions input,
 #main form#work-form .actions button {
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--btn-border);
   background: unset;
-  background-image: linear-gradient(#fff 2%,#ddd 95%,#bbb 100%);
+  background-image: linear-gradient(var(--btn-bg-top) 2%, var(--btn-bg-mid) 95%, var(--btn-bg-bottom) 100%);
   background-size: cover;
   background-repeat: no-repeat;
+  box-shadow: 0 1px 2px var(--btn-shadow);
   cursor: pointer;
   font-size: var(--font-size-sm);
   line-height: 1.3;
@@ -1564,6 +1811,10 @@ form.filters fieldset dl {
   margin: 0 0 1.25rem;
 }
 
+form.filters fieldset dl dl {
+  margin: 0;
+}
+
 form.filters fieldset input,
 form.filters fieldset select {
   cursor: pointer;
@@ -1577,8 +1828,6 @@ form.filters fieldset .submit.actions {
   margin: 0.5rem 0;
 }
 
-form.filters fieldset dt label,
-form.filters fieldset dt.search
 form.filters fieldset dt.heading,
 form.filters fieldset dt.heading h4 {
   display: inline-flex;
@@ -1592,15 +1841,31 @@ form.filters fieldset dt.heading h4 {
   max-width: fit-content;
 }
 
-form.filters fieldset dt.search {
-  display: inline-flex;
-  align-items: center;
-  font-size: 1rem;
+form.filters fieldset dt.heading {
+  margin: var(--spacing-lg) 0 var(--spacing-xs);
 }
 
-form.filters fieldset dt.search label {
-  font-size: 0.9rem;
-  margin: 0.05rem 0;
+form.filters fieldset dt:not(.heading, .filter-toggle, .landmark) {
+  font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  margin: var(--spacing-sm) 0 var(--spacing-xs);
+}
+
+form.filters fieldset dt label {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+form.filters fieldset dt.bookmarker {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+}
+
+form.filters fieldset .expandable li label {
+  display: flex;
+  align-items: baseline;
 }
 /* #endregion END WORKS FILTER */
 
@@ -1788,22 +2053,30 @@ form.filters fieldset dt.search label {
   line-height: 1.5;
   text-align: justify;
   hyphens: auto;
+  overflow-wrap: break-word;
 
+  box-sizing: border-box;
   width: var(--reading-width);
   max-width: 100%;
 }
 
+#main #workskin #chapters .userstuff li {
+  width: auto;
+}
+
 /* block quote size */
 #main #workskin #chapters .userstuff blockquote {
-  max-width: 90%;
   margin: 0 auto;
-  width: var(--reading-width);
+  padding-left: 1.5em;
 }
 
 /* image within content */
 #main #workskin #chapters .userstuff img {
   display: block;
   margin: 0 auto;
+
+  max-width: 100%;
+  height: auto;
 }
 
 /* feedback section */
@@ -1910,6 +2183,11 @@ form.filters fieldset dt.search label {
 #main .work ul.actions #chapter_index li form p select {
   flex: 1 1 auto;
 
+  -webkit-appearance: menulist-button;
+  appearance: menulist-button;
+  background-color: var(--color-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
   box-sizing: border-box;
   font-size: var(--font-size-sm);
   margin: 0;
@@ -1945,6 +2223,57 @@ form.filters fieldset dt.search label {
   padding: 0;
 
   min-width: 35px;
+}
+
+#main .work ul.actions li.download ul.secondary {
+  background: var(--color-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  margin: var(--spacing-xs) 0 0;
+  padding: var(--spacing-xs) 0;
+
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+  z-index: 54;
+
+  width: 10rem;
+}
+
+#main .work ul.actions li.download .expanded + ul.secondary {
+  display: block;
+}
+
+#main .work ul.actions li.download ul.secondary li {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+}
+
+#main .work ul.actions li.download ul.secondary li a {
+  display: block;
+
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  text-align: left;
+  text-decoration: none;
+
+  width: auto;
+  height: auto;
+}
+
+#main .work ul.actions li.download ul.secondary li a:hover,
+#main .work ul.actions li.download ul.secondary li a:focus {
+  background: var(--color-gray-lighter);
+  box-shadow: none;
+  color: var(--color-accent);
 }
 /* #endregion WORKS HEADER BUTTONS */
 

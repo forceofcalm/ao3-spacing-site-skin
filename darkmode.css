@@ -9,10 +9,26 @@
   --dark-text: #F4F2F2;
   --dark-text-muted: #b1aaaa;
   --dark-text-inverse: #262424;
+  --dark-required: #e06666;
   --dark-link: #F7F7F7;
   --dark-link-hover: #DFDFDF;
-  --dark-button-top: #2d2929;
-  --dark-button-bottom: #100000;
+  --dark-button-top: #353030;
+  --dark-button-mid: #2c2828;
+  --dark-button-bottom: #1c1919;
+  --dark-button-hover-top: #3e3939;
+  --dark-button-hover-mid: #343030;
+  --dark-button-hover-bottom: #242020;
+  --dark-button-active-top: #1c1919;
+  --dark-button-active-mid: #262222;
+  --dark-button-active-bottom: #2c2828;
+  --dark-button-border: #423c3c;
+  --dark-button-shadow: rgba(0, 0, 0, 0.45);
+  --dark-button-active-shadow: rgba(0, 0, 0, 0.6);
+  --dark-focus-ring: #d24545;
+  --dark-panel: #1f1d1d;
+  --dark-current-bg: #433d3d;
+  --dark-current-border: #544d4d;
+  --dark-current-shadow: rgba(0, 0, 0, 0.55);
   --dark-accent: #700;
   --dark-accent-light: #a00000;
   --dark-accent-dark: #5a0000;
@@ -27,6 +43,22 @@
   --color-gray-medium: var(--dark-border);
   --color-gray-dark: var(--dark-border);
   --color-gray-darkest: var(--dark-text-muted);
+
+  --btn-text: var(--dark-link);
+  --btn-border: var(--dark-button-border);
+  --btn-bg-top: var(--dark-button-top);
+  --btn-bg-mid: var(--dark-button-mid);
+  --btn-bg-bottom: var(--dark-button-bottom);
+  --btn-hover-top: var(--dark-button-hover-top);
+  --btn-hover-mid: var(--dark-button-hover-mid);
+  --btn-hover-bottom: var(--dark-button-hover-bottom);
+  --btn-active-top: var(--dark-button-active-top);
+  --btn-active-mid: var(--dark-button-active-mid);
+  --btn-active-bottom: var(--dark-button-active-bottom);
+  --btn-shadow: var(--dark-button-shadow);
+  --btn-active-shadow: var(--dark-button-active-shadow);
+  --focus-ring: var(--dark-focus-ring);
+  --focus-ring-on-accent: var(--dark-focus-ring);
 }
 
 body,
@@ -55,6 +87,15 @@ form dd.required {
 a:hover {
   color: var(--dark-link-hover) !important;
   transition: color 0.2s ease-in-out !important;
+}
+
+#header .navigation.actions a:hover,
+#header .navigation.actions a:focus,
+#dashboard .navigation.actions a:hover,
+#dashboard .navigation.actions a:focus,
+#main .navigation.actions a:hover,
+#main .navigation.actions a:focus {
+  color: var(--dark-link) !important;
 }
 
 .draft,
@@ -99,6 +140,7 @@ form#inbox-form fieldset.actions {
 }
 
 .listbox.group h3,
+.statistics .listbox.group h5,
 #main form#work-form fieldset .heading {
   background-color: var(--dark-surface) !important;
   color: var(--dark-text) !important;
@@ -115,7 +157,6 @@ form#inbox-form fieldset.actions {
 #main ol.index.group .stats,
 #main ul.index.group .stats,
 .listbox .index,
-.statistics .listbox.group h5,
 .listbox,
 fieldset fieldset.listbox,
 form fieldset legend,
@@ -188,28 +229,6 @@ fieldset fieldset.listbox,
   box-shadow: 2px 2px 5px var(--dark-shadow);
 }
 
-#main .actions ul li a:not(.selected, .current):hover,
-#main .actions ul li form input:not(.selected, .current):hover,
-#main .actions li input:not(.selected, .current):hover,
-#main .actions li span.current:not(.selected, .current):hover,
-#main .actions ul li span:not(.selected, .current):hover,
-#main .actions ul li span.current:not(.selected, .current):hover,
-#main .actions li span.unread:not(.selected, .current):hover,
-#main .actions li span.replied:not(.selected, .current):hover,
-#main ul.actions li a:not(.selected, .current):hover,
-#main ul.actions li form input:not(.selected, .current):hover,
-#main p.actions a:not(.selected, .current):hover,
-#main ol.actions li a:not(.selected, .current):hover,
-#main .actions li label:not(.selected, .current):hover,
-#main dd form input:not(.selected, .current):hover,
-#main .filters .submit input:hover,
-#main p.submit input:hover,
-#main legend a.action:hover,
-#main ul li a.showme:hover,
-#main ul li fieldset p span a:hover {
-  box-shadow: inset 2px 2px 2px var(--dark-shadow) !important;
-}
-
 .toggled form,
 .dynamic form,
 .secondary,
@@ -228,12 +247,20 @@ fieldset fieldset.listbox,
   color: var(--dark-text);
 }
 
+dt.required {
+  color: var(--dark-required);
+}
+
 .splash .module h3,
 #main.dashboard .primary.header.module h2.heading,
 #dashboard ul.navigation.actions:not(:last-of-type),
 form dt,
 .home .header h2 {
   border-bottom-color: var(--dark-divider) !important;
+}
+
+.filters .group dt.bookmarker {
+  border-top-color: var(--dark-divider);
 }
 
 .splash .news li,
@@ -294,8 +321,16 @@ tr:hover {
 #main ul li a.showme,
 #main ul li fieldset p span a,
 ol.fandom.index.group h3 span.action {
-  background-image: linear-gradient(var(--dark-button-top) 2%, var(--dark-surface) 95%, var(--dark-button-bottom) 100%) !important;
-  border: 1px solid var(--dark-border) !important;
+  background-image: linear-gradient(var(--btn-bg-top) 2%, var(--btn-bg-mid) 95%, var(--btn-bg-bottom) 100%);
+  border: 1px solid var(--btn-border) !important;
+}
+
+#outer #main ul li:has(.current) span,
+#outer #main ol li:has(.current) span {
+  background: var(--dark-current-bg) !important;
+  border: 1px solid var(--dark-current-border) !important;
+  box-shadow: inset 0 2px 4px var(--dark-current-shadow), inset 0 -3px 0 var(--dark-focus-ring) !important;
+  color: #fff !important;
 }
 
 #header nav:not(#greeting),
@@ -347,6 +382,36 @@ select {
   color: var(--dark-text) !important;
   border: 1px solid var(--dark-border) !important;
   box-shadow: none;
+}
+
+#main ol.bookmark.index.group .user.module.group {
+  background-color: var(--dark-panel) !important;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.meta {
+  background-color: transparent !important;
+}
+
+#main ol.bookmark.index.group .user.module.group ul.actions li a {
+  background-image: none !important;
+  border: none !important;
+}
+
+#main .work ul.actions li.download ul.secondary {
+  background-color: var(--dark-surface) !important;
+  border-color: var(--dark-border) !important;
+  box-shadow: 0 2px 6px var(--dark-shadow) !important;
+}
+
+#main .work ul.actions li.download ul.secondary li a {
+  background-image: none !important;
+  border: none !important;
+}
+
+#main .work ul.actions li.download ul.secondary li a:hover,
+#main .work ul.actions li.download ul.secondary li a:focus {
+  background-color: var(--dark-bg) !important;
+  box-shadow: none !important;
 }
 
 #header #site_search {

@@ -492,14 +492,6 @@ p.narrow-shown {
 #main #workskin #chapters .userstuff blockquote, 
 #main #workskin #chapters .userstuff span {
   font-size: 1.02rem;
-
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-/* blockquote within text */
-#main #workskin #chapters .userstuff blockquote p {
-  box-sizing: border-box;
 }
 /* #endregion WORK */
 
@@ -519,7 +511,10 @@ p.narrow-shown {
 #main ol.comment li.comment.group h4 .posted.datetime,
 #main ol.thread li.comment.group h4 .posted.datetime,
 #main ol.thread li.comment.user.module.group h4 .posted.datetime {
+  align-self: flex-end;
+
   font-size: 0.65rem;
+  padding-bottom: 0;
 
   max-width: 25%;
   min-width: unset;
@@ -541,7 +536,7 @@ p.narrow-shown {
   background: url(/images/imageset.png) no-repeat 0 -635px;
 }
 
-.abbr.timezone {
+abbr.timezone {
   display: none;
 }
 
