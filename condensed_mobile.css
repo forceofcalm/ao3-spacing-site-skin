@@ -25,42 +25,17 @@ form fieldset.actions ul {
 
 /* #region HEADER */
 #header {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  
-  font-size: 1rem;
-
-  /* resets */
-  margin: 0;
-  padding: 0;
-
-  width: 100%;
 }
 
 #header .heading {
   padding: 0.75rem 0rem 0.75rem 1.5rem;
 
   max-width: 60px;
-
-  float: none;
 }
 
 /* ao3 brand */
-#header .heading a {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-}
-
 #header .heading img.logo {
-  order: -1;
-
-  float: none;
-
   height: 1.5rem;
 }
 
@@ -70,48 +45,18 @@ form fieldset.actions ul {
 }
 
 /* account info */
-#header .clear,
-#header .landmark,
-#header #greeting .landmark {
-  display: none;
-}
-
 #greeting {
-  display: flex;
-  flex-direction: row;
   justify-content: center;
-  align-items: center;
-
-  margin: 0;
 
   width: unset;
-
-  float: none;
 }
 
 #greeting ul.navigation.actions {
   font-size: 0.95rem;
   padding: 0 0.75rem 0 0.25rem;
-
-  float: none;
-}
-
-#greeting p.icon {
-  order: -1;
-
-  padding: 0;
-
-  float: none;
-}
-
-#greeting p.icon a {
-  display: flex;
-  align-items: center;
 }
 
 #greeting img.icon {
-  border-radius: 100%;
-
   height: 1.5rem;
   width: 1.5rem;
 }
@@ -122,7 +67,6 @@ form fieldset.actions ul {
 }
 
 #greeting ul.navigation.actions a {
-  margin: 0;
   overflow: hidden;
   padding: var(--btn-padding);
   text-overflow: ellipsis;
@@ -131,44 +75,17 @@ form fieldset.actions ul {
   max-width: 25vw;
 }
 
-#greeting ul.navigation.actions a.dropdown-toggle {
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
-}
-
 #greeting ul.navigation.actions ul.dropdown-menu li a {
   max-width: unset;
 }
 
 /* user dropdowns */
 #greeting ul li ul.menu.dropdown-menu {
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
-  margin: 0;
-  padding: 0;
-
   width: 100%;
-}
-
-#greeting ul li ul.menu.dropdown-menu li {
-  margin: 0;
-  padding: 0;
-}
-
-#greeting ul li ul.menu.dropdown-menu li a {
-  margin: 0;
-  padding: 0.75rem 1rem;
-
-  transition: background-color 0.1s ease-in-out, color 0.2s ease-in-out;
-}
-
-#greeting ul li ul.menu.dropdown-menu li a:hover {
-  transition: background-color 0.1s ease-in-out, color 0.2s ease-in-out;
 }
 
 /* nav bar */
 #header ul.primary.navigation.actions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
 
@@ -186,42 +103,15 @@ form fieldset.actions ul {
   content: none;
 }
 
-#header ul.primary.navigation.actions li.dropdown,
-#header ul.primary.navigation.actions li.search {
-  display: inline;
-
-  margin: 0;
-
-  float: none;
-}
-
 /* dropdowns */
 #header .primary.navigation.actions li.dropdown a {
   padding: var(--btn-padding);
-  margin: 0;
 }
 
 #header .primary.navigation.actions li.dropdown ul {
   border-radius: 0 0 var(--border-radius) var(--border-radius);
-  margin: 0;
-  padding: 0;
 
   width: 100%;
-}
-
-#header .primary.navigation.actions li.dropdown ul.dropdown-menu li {
-  margin: 0;
-}
-
-#header .primary.navigation.actions li.dropdown ul.dropdown-menu li a {
-  margin: 0;
-  padding: 0.75rem 1rem;
-
-  transition: background-color 0.1s ease-in-out, color 0.2s ease-in-out;
-}
-
-#header .primary.navigation.actions li.dropdown ul.dropdown-menu li a:hover {
-  transition: background-color 0.1s ease-in-out, color 0.2s ease-in-out;
 }
 
 /* search bar */
@@ -230,7 +120,6 @@ form fieldset.actions ul {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  flex: 1 1 0;
 }
 
 #header ul.primary.navigation.actions li.search form {
@@ -263,13 +152,11 @@ form fieldset.actions ul {
 /* search bar button */
 #header ul.primary.navigation.actions li.search span.submit input.button {
   margin: 0 0 0 1rem !important;
-  padding: var(--btn-padding);
 }
 /* #endregion HEADER */
 
 /* #region HOME PAGE */
 #inner #main .splash {
-  display: flex;
   flex-direction: column;
 }
 
@@ -370,12 +257,6 @@ form fieldset.actions ul {
 }
 
 /* user info header */
-#main.dashboard .primary.header.module {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-}
-
 #main.users-show .primary.header.module h2.heading,
 #main.dashboard .primary.header.module h2.heading {
   display: block;
@@ -394,8 +275,6 @@ form fieldset.actions ul {
 }
 
 #main.dashboard .primary.header.module .icon {
-  border-radius: 100%;
-
   position: relative;
 }
 
@@ -412,7 +291,6 @@ form fieldset.actions ul {
 /* #region SUBSCRIPTIONS */
 .subscription.index.group dt,
 .subscription.index.group dd {
-  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
@@ -483,7 +361,6 @@ form fieldset.actions ul {
 
 #main ol.index.group:not(.news) .header.module h4,
 #main ul.index.group:not(.news) .header.module h4 {
-  font-size: var(--font-size-sm);
   margin: 0 0 var(--spacing-xs) 60px;
   padding: 0 4.5rem 0 0;
 }
@@ -495,11 +372,8 @@ form fieldset.actions ul {
 
 #main ol.index.group .header.module h4 a:first-of-type,
 #main ul.index.group .header.module h4 a:first-of-type  {
-  display: block;
-
   font-size: 0.95rem;
   hyphens: auto;
-  margin: 0 0 var(--spacing-xs);
 }
 
 #main ol.index.group .header.module .datetime,
@@ -521,8 +395,6 @@ form fieldset.actions ul {
 
 /* for pages with a filter form */
 #inner:has(#dashboard) #main.filtered .index.group {
-  display: block;
-
   width: 100%;
 }
 
@@ -566,22 +438,8 @@ form.inbox#inbox-form {
 }
 
 /* inbox filter */
-#inner:has(#dashboard) #main form#inbox-filters.filters {
-  /* box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px; */
-  box-sizing: border-box;
-
-  position: absolute;
-  top: 0;
-  right: -12.5rem;
-
-  width: 12.5rem;
-} 
-
-#inner:has(#dashboard) #main form#inbox-filters.filters fieldset {
-  padding: 1rem;
-} 
-
-/* user's works filters */ 
+/* user's works filters */
+#inner:has(#dashboard) #main form#inbox-filters.filters,
 #inner:has(#dashboard) #main form#work-filters.filters {
   /* box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px; */
   box-sizing: border-box;
@@ -591,6 +449,10 @@ form.inbox#inbox-form {
   right: -12.5rem;
 
   width: 12.5rem;
+}
+
+#inner:has(#dashboard) #main form#inbox-filters.filters fieldset {
+  padding: 1rem;
 }
 
 p.narrow-shown {
@@ -612,16 +474,6 @@ p.narrow-shown {
 #main #workskin .preface blockquote p {
   font-size: 0.95rem;
 }
-/* title */
-#main #workskin .preface h2.title {
-  font-size: var(--font-size-2xl);
-}
-
-/* author */
-#main #workskin .preface h3.byline {
-  font-size: 0.95rem;
-}
-
 /* chapter title */
 #main #workskin .preface h3.title {
   font-size: var(--font-size-xl);
@@ -647,30 +499,14 @@ p.narrow-shown {
 /* #endregion WORK */
 
 /* #region WORKS HEADER BUTTONS */
-#main .work ul.actions .chapter:has(#chapter_index) {
-  position: relative;
-}
-
-#main ul.actions:has(.chapter #chapter_index) {
-  margin: 0 0 60px;
-}
-
 #main .work ul.actions #chapter_index  {
   padding: 0;
 
   top: 8.5rem;
-
-  width: 100%;
 }
 
 #main .work ul.actions #chapter_index li form p select {
   width: 60%;
-}
-
-#main .work ul.actions #chapter_index li form p span.submit {
-  display: flex;
-
-  width: 30%;
 }
 /* #endregion WORKS HEADER BUTTONS */
 
@@ -728,7 +564,6 @@ form.inbox {
 }
 
 #main.dashboard #collection-page .primary.header.module blockquote.userstuff {
-  order: 4;
   margin: 1rem 0;
 }
 /* #endregion COLLECTIONS */
@@ -741,55 +576,16 @@ form.inbox {
 /* #endregion FILTERS */
 
 /* #region FOOTER */
-#footer {
-  border: none;
-  box-sizing: border-box;
-  font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
-  padding: 1rem 1.5rem;
-
-  float: none;
-}
-
 #footer ul.navigation.actions {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   flex-wrap: wrap;
 
-  font-size: var(--font-size-xs);
-  margin: 0 auto;
   padding: 0;
 
-  float: none;
-  clear: unset;
-
-  width: 100%;
   max-width: 1270px;
 }
 
 #footer ul li.module.group {
-  padding: 0;
-
-  float: none;
-
   width: 40%;
   max-width: 40%;
-}
-
-#footer ul li.module.group h4 {
-  font-family: Trebuchet MS, Tahoma, Helvetica, sans-serif;
-  text-decoration: underline;
-}
-
-#footer ul li.module.group ul.menu li a {
-  display: inline-block;
-
-  border: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-decoration: none;
-  white-space: nowrap;
-
-  max-width: 25ch;
 }
 /* #endregion FOOTER */

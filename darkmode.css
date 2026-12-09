@@ -1,8 +1,38 @@
+:root {
+  --dark-bg: #191818;
+  --dark-surface: #262424;
+  --dark-input-bg: #191919;
+  --dark-border: #333131;
+  --dark-divider: #373434;
+  --dark-shadow: #1e1515;
+  --dark-text: #F4F2F2;
+  --dark-text-muted: #b1aaaa;
+  --dark-text-inverse: #262424;
+  --dark-link: #F7F7F7;
+  --dark-link-hover: #DFDFDF;
+  --dark-button-top: #2d2929;
+  --dark-button-bottom: #100000;
+  --dark-accent: #700;
+  --dark-accent-light: #a00000;
+  --dark-accent-dark: #5a0000;
+  --dark-accent-darker: #4d0000;
+  --dark-accent-overlay: rgba(146, 8, 1, 0.5);
+
+  --color-page-bg: var(--dark-bg);
+  --color-gray-light: var(--dark-bg);
+  --color-tag-bg: var(--dark-bg);
+  --color-gray-lighter: var(--dark-surface);
+  --color-gray: var(--dark-surface);
+  --color-gray-medium: var(--dark-border);
+  --color-gray-dark: var(--dark-border);
+  --color-gray-darkest: var(--dark-text-muted);
+}
+
 body,
 #outer,
 .post .required .warnings {
-  background-color: #191818 !important;
-  color: #F4F2F2 !important;
+  background-color: var(--dark-bg) !important;
+  color: var(--dark-text) !important;
 }
 
 a,
@@ -17,12 +47,12 @@ button,
 .current,
 .actions label,
 form dd.required {
-  color: #F7F7F7 !important;
+  color: var(--dark-link) !important;
   transition: color 0.2s ease-in-out !important;
 }
 
 a:hover {
-  color: #DFDFDF !important;
+  color: var(--dark-link-hover) !important;
   transition: color 0.2s ease-in-out !important;
 }
 
@@ -52,8 +82,8 @@ li.comment,
 #main .wrapper .series.meta.group,
 .subscription.index.group,
 .bookmark .user {
-  background-color: #262424 !important;
-  border: 1px solid #333131 !important;
+  background-color: var(--dark-surface) !important;
+  border: 1px solid var(--dark-border) !important;
 }
 
 form#inbox-form fieldset.actions {
@@ -63,13 +93,13 @@ form#inbox-form fieldset.actions {
 
 .listbox.group h3,
 #main form#work-form fieldset .heading {
-  background-color: #262424 !important;
-  color: #F4F2F2 !important;
+  background-color: var(--dark-surface) !important;
+  color: var(--dark-text) !important;
 }
 
 .comment h4.byline,
 #main .splash .favorite li:nth-of-type(2n+1) a,
-.subscription.index.group dt:nth-of-type(2n), 
+.subscription.index.group dt:nth-of-type(2n),
 .subscription.index.group dd:nth-of-type(2n),
 #header .dropdown .menu a:hover,
 #header .dropdown .menu a:focus,
@@ -83,11 +113,19 @@ form#inbox-form fieldset.actions {
 fieldset fieldset.listbox,
 form fieldset legend,
 #main .splash .module ul.news.index.group li.post.group .header.module p.meta {
-  background-color: #191818 !important;
+  background-color: var(--dark-bg) !important;
+}
+
+th,
+thead td,
+tr:hover,
+li.relationships a,
+.ui-datepicker tr:hover {
+  background-color: var(--dark-bg);
 }
 
 form fieldset legend {
-  border: 1px solid #333131 !important;
+  border: 1px solid var(--dark-border) !important;
   box-shadow: none !important;
 }
 
@@ -98,13 +136,49 @@ form fieldset legend {
 #dashboard ul.navigation.actions li a:hover,
 #header .open a,
 .thread .even {
-  background-color: #262424 !important;
+  background-color: var(--dark-surface) !important;
+}
+
+#header .menu,
+#small_login,
+.toggled form,
+.dynamic form,
+div.dynamic,
+.secondary,
+.work.navigation .download,
+.javascript .work.navigation .download .secondary,
+#modal,
+.autocomplete div.dropdown ul,
+.ui-sortable li,
+#ui-datepicker-div,
+.ui-datepicker table,
+.ui-datepicker td:hover,
+form.verbose legend,
+.verbose form legend,
+.annotation,
+dl.index dd,
+.item dl.visibility,
+.splash .module div.account,
+#tos_prompt,
+.nomination dt,
+table,
+form dl,
+fieldset dl dl,
+form blockquote.userstuff {
+  background-color: var(--dark-surface);
 }
 
 .listbox .index,
 dd.hideme,
+fieldset fieldset.listbox,
 #main.skins-edit form fieldset {
-  box-shadow: inset 1px 1px 5px #1e1515 !important;
+  box-shadow: inset 1px 1px 5px var(--dark-shadow) !important;
+}
+
+.secondary,
+.work.navigation .download,
+.javascript .work.navigation .download .secondary {
+  box-shadow: 2px 2px 5px var(--dark-shadow);
 }
 
 #main .actions ul li a:not(.selected, .current):hover,
@@ -126,7 +200,7 @@ dd.hideme,
 #main legend a.action:hover,
 #main ul li a.showme:hover,
 #main ul li fieldset p span a:hover {
-  box-shadow: inset 2px 2px 2px #1e1515 !important;
+  box-shadow: inset 2px 2px 2px var(--dark-shadow) !important;
 }
 
 .toggled form,
@@ -134,7 +208,17 @@ dd.hideme,
 .secondary,
 .dropdown,
 #main .splash .module ul.news.index.group li.post.group .userstuff p {
-  color: #b1aaaa !important;
+  color: var(--dark-text-muted) !important;
+}
+
+.userstuff h2,
+.listbox > .heading,
+.filters .expander,
+.required .autocomplete,
+.autocomplete div.dropdown ul,
+#header .search,
+.actions .disabled select {
+  color: var(--dark-text);
 }
 
 .splash .module h3,
@@ -142,15 +226,44 @@ dd.hideme,
 #dashboard ul.navigation.actions:not(:last-of-type),
 form dt,
 .home .header h2 {
-  border-bottom-color: #373434 !important;
+  border-bottom-color: var(--dark-divider) !important;
+}
+
+.splash .news li,
+#header .menu li,
+thead,
+tfoot,
+tbody tr,
+thead td {
+  border-bottom-color: var(--dark-divider);
+}
+
+#modal,
+#small_login,
+.toggled form,
+.dynamic form,
+.secondary,
+.work.navigation .download,
+.javascript .work.navigation .download .secondary,
+.ui-sortable li,
+.ui-sortable li:hover,
+.ui-datepicker td,
+form.verbose legend,
+.verbose form legend,
+.annotation,
+.splash .module div.account,
+th,
+tr:hover {
+  border-color: var(--dark-border);
 }
 
 .splash .module h3.heading span.link {
-  background-color: #700 !important;
-  background-image: linear-gradient(#a00000 2%, #5a0000 95%, #4d0000 100%) !important;
+  background-color: var(--dark-accent) !important;
+  background-image: linear-gradient(var(--dark-accent-light) 2%, var(--dark-accent-dark) 95%, var(--dark-accent-darker) 100%) !important;
 }
 
 #main .actions ul li a,
+#main .actions li button,
 #main .actions li form input,
 #main .actions li form button,
 #main .actions li input,
@@ -163,17 +276,19 @@ form dt,
 #main ul.actions li form input,
 #main p.actions a,
 #main ol.actions li a,
+#main .actions li label,
 #main dd form input,
 #main .filters .submit input,
 #main p.submit input,
 #main legend a.action,
+#main .actions input[type="submit"],
 #header #search input[type="submit"],
 #main fieldset dl dd ul li .action,
 #main ul li a.showme,
 #main ul li fieldset p span a,
 ol.fandom.index.group h3 span.action {
-  background-image: linear-gradient(#2d2929 2%, #262424 95%, #100000 100%) !important;
-  border: 1px solid #333131 !important;
+  background-image: linear-gradient(var(--dark-button-top) 2%, var(--dark-surface) 95%, var(--dark-button-bottom) 100%) !important;
+  border: 1px solid var(--dark-border) !important;
 }
 
 #header nav:not(#greeting),
@@ -183,7 +298,7 @@ ol.fandom.index.group h3 span.action {
 #dashboard ul.navigation.actions li .current,
 #main.dashboard #collection-page .primary.header.module p.type {
   background-blend-mode: multiply !important;
-  background-color: rgba(146, 8, 1, 0.5) !important;
+  background-color: var(--dark-accent-overlay) !important;
 }
 
 #main #feedback #kudos_message.notice,
@@ -191,15 +306,38 @@ ol.fandom.index.group h3 span.action {
 .bookmark .count a,
 .flash.notice,
 .notice,
-.notice a {
-  color: #262424 !important;
+.notice a,
+.comment_notice,
+.kudos_notice,
+ul.notes,
+ul.notes a,
+.caution,
+.caution a,
+.error,
+.error a,
+.comment_error,
+.kudos_error,
+.alert.flash,
+.alert.flash a,
+.qtip-content,
+.announcement .userstuff a {
+  color: var(--dark-text-inverse) !important;
+}
+
+.event.announcement .userstuff a {
+  color: var(--dark-link) !important;
 }
 
 textarea,
 input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
 select {
-  background-color: #191919 !important;
-  color: #F4F2F2 !important;
-  border: 1px solid #333131 !important;
+  background-color: var(--dark-input-bg) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid var(--dark-border) !important;
   box-shadow: none;
 }

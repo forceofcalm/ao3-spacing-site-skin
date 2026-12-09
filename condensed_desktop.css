@@ -1,11 +1,11 @@
 :root {
-  /* Colors - Brand */
+  /* colors - brand */
   --color-accent: #900;
   --color-accent-light: #c40000;
   --color-accent-dark: #7c0000;
   --color-accent-darker: #730000;
   
-  /* Colors - Grays */
+  /* colors - grays */
   --color-page-bg: #f4f4f4;
   --color-white: #fff;
   --color-gray-lightest: #f0f0f0;
@@ -18,17 +18,17 @@
   --color-gray-darkest: #4f4f4f;
   --color-dark: #2a2a2a;
   
-  /* Colors - Tags */
+  /* colors - tags */
   --color-tag-bg: #f0f0f0;
   --color-tag-relationship: #d5d5d5;
   
-  /* Colors - Ratings */
+  /* colors - ratings */
   --color-rating-general: #7EB000;
   --color-rating-teen: #E6D200;
   --color-rating-mature: #F0881F;
   --color-rating-explicit: #900;
   
-  /* Font Sizes */
+  /* font sizes */
   --font-size-base: 1rem;
   --font-size-sm: 0.85rem;
   --font-size-xs: 0.75rem;
@@ -37,7 +37,7 @@
   --font-size-2xl: 1.75rem;
   --font-size-reading: 1.1rem;
   
-  /* Spacing */
+  /* spacing */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 0.75rem;
@@ -45,17 +45,17 @@
   --spacing-xl: 1.25rem;
   --spacing-2xl: 1.5rem;
   
-  /* Layout */
+  /* layout */
   --container-max-width: 1000px;
   --content-width: 70ch;
   --reading-width: 65ch;
   
-  /* Border */
+  /* border */
   --border-radius: 0.25rem;
   --border-radius-lg: 0.75rem;
   --border-color: var(--color-gray-dark);
   
-  /* Button */
+  /* button */
   --btn-padding: var(--spacing-sm) var(--spacing-md);
 }
 
@@ -226,7 +226,7 @@ form .notice, form ul.notes {
 /* #region BUTTONS */
 #main .actions ul {
   padding: 0;
-  margin: 0;
+  margin: 0.5rem 0;
 
   float: none;
 }
@@ -244,14 +244,6 @@ form .notice, form ul.notes {
   flex-wrap: wrap;
 
   float: unset;
-}
-
-#main ul.actions:has(.chapter #chapter_index) {
-  margin: 0 0 60px;
-}
-
-#main .actions ul {
-  margin: 0.5rem 0;
 }
 
 #main .actions ul li,
@@ -1150,37 +1142,6 @@ form .notice, form ul.notes {
   padding: 0 0.5 0 0;
 }
 
-/* bookmark/private/rec + number icons */
-#main.bookmarks-index ol.bookmark.index.group p.status {
-  display: flex;
-  justify-content: space-between;
-
-  margin: 0;
-  padding: inherit;
-  
-  top: 0;
-  right: 0;
-
-  width: 53px;
-}
-
-#main.bookmarks-index ol.bookmark.index.group p.status .count  {
-  line-height: 1;
-  text-align: center;
-
-  position: unset;
-  top: 0;
-  left: 0;
-}
-
-#main.bookmarks-index ol.bookmark.index.group p.status .count a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: var(--font-size-sm);
-}
-
 /* reading history */
 .reading h4.viewed {
   background: none;
@@ -1227,7 +1188,7 @@ form .notice, form ul.notes {
   align-items: center;
   justify-content: center;
 
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
 }
 
 /* bookmark notes */
@@ -1479,15 +1440,17 @@ form.inbox#inbox-form {
   float: unset;
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset,
+#main form#work-form fieldset {
   background: var(--color-white);
   border: none;
   box-shadow: none;
   margin: 0;
-  padding: 0 0 var(--spacing-sm);;
+  padding: 0 0 var(--spacing-sm);
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset .heading {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset .heading,
+#main form#work-form fieldset .heading {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -1504,7 +1467,8 @@ form.inbox#inbox-form {
   width: 100%;
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset .heading a {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset .heading a,
+#main form#work-form fieldset .heading a {
   text-decoration: none;
 }
 
@@ -1515,20 +1479,25 @@ form.inbox#inbox-form {
   margin: 0;
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset label {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset label,
+#main form#work-form fieldset label {
   margin: 0 0 0.25rem;
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset dt {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset dt,
+#main form#work-form fieldset dt {
   margin: 0 0.75rem 0 0;
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset dt label {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset dt label,
+#main form#work-form fieldset dt label {
   text-transform: capitalize;
 }
 
 #main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset select,
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset input[type="text"] {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) fieldset input[type="text"],
+#main form#work-form fieldset select,
+#main form#work-form fieldset input[type="text"] {
   box-sizing: border-box;
   box-shadow: none;
   cursor: pointer;
@@ -1538,26 +1507,31 @@ form.inbox#inbox-form {
   padding: 0.5rem 0.75rem;
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions {
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions,
+#main form#work-form .actions {
   padding: 0.5rem 0 0.5rem 0;
 }
 
 #main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions a,
 #main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions input,
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions button {
-  border: 1px solid var(--color-gray-dark);
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .actions button,
+#main form#work-form .actions a,
+#main form#work-form .actions input,
+#main form#work-form .actions button {
+  border: 1px solid var(--border-color);
   background: unset;
   background-image: linear-gradient(#fff 2%,#ddd 95%,#bbb 100%);
   background-size: cover;
   background-repeat: no-repeat;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
   line-height: 1.3;
-  padding: 0.5rem 0.75rem;
+  padding: var(--btn-padding);
 }
 
-#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .submit {
-  padding: 0 1.5rem 1rem;
+#main.dashboard form:not(#work-filters, #inbox-form, #inbox-filters, #bookmark-filters) .submit,
+#main form#work-form .submit {
+  padding: 0 var(--spacing-2xl) var(--spacing-lg);
 }
 /* #endregion END PREFERENCES/FORMS */
 
@@ -1867,6 +1841,10 @@ form.filters fieldset dt.search label {
 /* // remove chapter index button in favor of header
 // what to do with download button? show dropdown?
 // todo: filter on bookmarks page */
+#main ul.actions:has(.chapter #chapter_index) {
+  margin: 0 0 60px;
+}
+
 /* remove chapter index button */
 #main .work ul.actions .chapter:has(#chapter_index) {
   padding: 0;
@@ -2377,11 +2355,7 @@ dl.work.index.group dd {
   height: 1.5rem;
 }
 
-#main .tagset ol li ul li {
-  display: flex;
-  align-items: center;
-}
-
+#main .tagset ol li ul li,
 #main .tagset ol li ol li {
   display: flex;
   align-items: center;
@@ -2418,12 +2392,7 @@ form.skin fieldset dl {
 }
 
 #main form#work-form fieldset {
-  background: var(--color-white);
-  border: none;
   box-sizing: border-box;
-  box-shadow: none;
-  margin: 0;
-  padding: 0 0 0.5rem;;
 }
 
 #main form#work-form fieldset.work.meta {
@@ -2447,32 +2416,15 @@ form.skin fieldset dl {
 }
 
 #main form#work-form fieldset .heading {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-
-  background-color: var(--color-gray);
-  box-sizing: border-box;
-  box-shadow: none;
   color: black;
-  font-size: 1.25rem;
   line-height: 1.125;
-  font-weight: bold;
-  margin: 0;
   opacity: 1;
-  padding: 0.75rem 1.25rem;
 
-  width: 100%;
   height: auto;
 }
 
 #main form#work-form fieldset.preface .heading {
   border: none !important;
-}
-
-#main form#work-form fieldset .heading a {
-  text-decoration: none;
 }
 
 #main form#work-form fieldset ul,
@@ -2486,51 +2438,6 @@ form.skin fieldset dl {
 
 #main form#work-form fieldset ul {
   padding: 1rem 0rem !important;
-}
-
-#main form#work-form fieldset label {
-  margin: 0 0 0.25rem;
-}
-
-#main form#work-form fieldset dt {
-  margin: 0 0.75rem 0 0;
-}
-
-#main form#work-form fieldset dt label {
-  text-transform: capitalize;
-}
-
-#main form#work-form fieldset select,
-#main form#work-form fieldset input[type="text"] {
-  box-sizing: border-box;
-  box-shadow: none;
-  cursor: pointer;
-  font-size: 0.85rem;
-  line-height: 1.3;
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-}
-
-#main form#work-form .actions {
-  padding: 0.5rem 0 0.5rem 0;
-}
-
-#main form#work-form .actions a,
-#main form#work-form .actions input,
-#main form#work-form .actions button {
-  border: 1px solid var(--border-color);
-  background: unset;
-  background-image: linear-gradient(#fff 2%,#ddd 95%,#bbb 100%);
-  background-size: cover;
-  background-repeat: no-repeat;
-  cursor: pointer;
-  font-size: var(--font-size-sm);
-  line-height: 1.3;
-  padding: var(--btn-padding);
-}
-
-#main form#work-form .submit {
-  padding: 0 var(--spacing-2xl) var(--spacing-lg);
 }
 /* #endregion END NEW WORK FORM */
 
