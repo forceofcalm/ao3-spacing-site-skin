@@ -168,6 +168,8 @@ form fieldset.actions ul {
 
 /* #region NEWS POSTS */
 #inner:has(#main.admin_posts-show, #main.admin_posts-index) nav#dashboard.admin.region {
+  align-self: stretch;
+
   max-width: unset;
 }
 
@@ -313,16 +315,17 @@ form fieldset.actions ul {
 
 /* #region WORK INDEX */
 /* replace buttons with emoji */
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a:not(.rss),
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a:not(.rss) span,
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li:not(:has(a)) span:not(.rss) {
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li span.current,
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a[href$="/works"],
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a[href$="/bookmarks"],
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a#go_to_filters {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  color: transparent;
-  letter-spacing: -1rem;
-  line-height: 1.3rem;
+  font-size: 0;
+
+  height: 1.09rem;
 }
 
 #main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a.rss span {
@@ -331,24 +334,26 @@ form fieldset.actions ul {
   line-height: 1.3rem;
 }
 
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li span::before,
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a::before {
-  color: black;
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li span.current::before,
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a[href$="/works"]::before,
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a[href$="/bookmarks"]::before,
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a#go_to_filters::before {
   font-size: 1rem;
   letter-spacing: 0.1rem;
+  line-height: 1.3rem;
 }
 
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li:nth-child(1) span::before,
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li:nth-child(1) a::before {
+#main.works-index:not(.dashboard) ul.navigation li span.current::before,
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a[href$="/works"]::before {
   content: '📚';
 }
 
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li:nth-child(2) span::before,
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li:nth-child(2) a::before {
+#main.bookmarks-index:not(.dashboard) ul.navigation li span.current::before,
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a[href$="/bookmarks"]::before {
   content: '🔖';
 }
 
-#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li:nth-child(3) a::before {
+#main:is(.works-index, .bookmarks-index):not(.dashboard) ul.navigation li a#go_to_filters::before {
   content: '🔍';
 }
 /* #endregion WORK INDEX */
@@ -497,18 +502,6 @@ p.narrow-shown {
   box-sizing: border-box;
 }
 /* #endregion WORK */
-
-/* #region WORKS HEADER BUTTONS */
-#main .work ul.actions #chapter_index  {
-  padding: 0;
-
-  top: 8.5rem;
-}
-
-#main .work ul.actions #chapter_index li form p select {
-  width: 60%;
-}
-/* #endregion WORKS HEADER BUTTONS */
 
 /* #region COMMENTS */
 #main ul.comment li.comment.group h4 a[href*="/users/"]:has(+ a[href*="/works/"], + span.parent),

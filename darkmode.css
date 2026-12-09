@@ -2,6 +2,7 @@
   --dark-bg: #191818;
   --dark-surface: #262424;
   --dark-input-bg: #191919;
+  --dark-search-bg: #F4F2F2;
   --dark-border: #333131;
   --dark-divider: #373434;
   --dark-shadow: #1e1515;
@@ -69,8 +70,6 @@ dd.hideme,
 form:not(#search) fieldset:not(.comments),
 #work-filters fieldset,
 #bookmark-filters fieldset,
-#main.chapters-show .wrapper .work.meta,
-#main.works-show .wrapper .work.meta,
 #main #workskin .preface .summary blockquote.userstuff,
 #main #workskin .preface .notes blockquote.userstuff,
 .listbox.group,
@@ -84,6 +83,14 @@ li.comment,
 .bookmark .user {
   background-color: var(--dark-surface) !important;
   border: 1px solid var(--dark-border) !important;
+}
+
+#main.chapters-show .wrapper .work.meta,
+#main.works-show .wrapper .work.meta {
+  background-color: var(--dark-surface) !important;
+  border-top-color: var(--dark-border) !important;
+  border-right-color: var(--dark-border) !important;
+  border-bottom-color: var(--dark-border) !important;
 }
 
 form#inbox-form fieldset.actions {
@@ -340,4 +347,9 @@ select {
   color: var(--dark-text) !important;
   border: 1px solid var(--dark-border) !important;
   box-shadow: none;
+}
+
+#header #site_search {
+  background-color: var(--dark-search-bg) !important;
+  color: var(--dark-text-inverse) !important;
 }
