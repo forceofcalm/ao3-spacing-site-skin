@@ -168,23 +168,71 @@ form fieldset.actions ul {
 
 /* #region NEWS POSTS */
 #inner:has(#main.admin_posts-show, #main.admin_posts-index) nav#dashboard.admin.region {
+  order: 2;
   align-self: stretch;
+  flex: 0 0 auto;
+
+  margin: var(--spacing-lg) var(--spacing-xl) 0;
+
+  position: static;
 
   max-width: unset;
-}
-
-#inner:has(#main.admin_posts-show, #main.admin_posts-index) nav#dashboard.admin.region ul.navigation.actions {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  max-height: 20rem;
 }
 
 #inner:has(#main.admin_posts-show, #main.admin_posts-index) nav#dashboard.admin.region ul.navigation.actions li {
-  font-size: 0.9rem;
-  text-align: left;
+  display: block;
 
-  width: 100%
+  text-align: left;
+}
+
+#outer #main:is(.admin_posts-show, .admin_posts-index) .primary.header.module h2.heading {
+  border: none;
+  font-size: var(--font-size-lg);
+  margin: 0;
+
+  position: static;
+  top: auto;
+
+  width: auto;
+}
+
+#main:is(.admin_posts-show, .admin_posts-index) .news.module .header h3.heading {
+  font-size: var(--font-size-xl);
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions {
+  flex-wrap: wrap;
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions li:has(form) {
+  flex: 0 0 100%;
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions li:has(a.rss) {
+  margin: var(--spacing-sm) 0 0 auto;
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions form label {
+  flex: 0 0 30%;
+
+  margin: 0 0 var(--spacing-sm);
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions form label[for="language_id"] {
+  margin-left: 0;
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions form select {
+  flex: 0 0 70%;
+
+  margin: 0 0 var(--spacing-sm);
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions form input[type="submit"] {
+  flex: 0 0 100%;
+
+  margin: 0;
 }
 /* #endregion NEWS POSTS */
 

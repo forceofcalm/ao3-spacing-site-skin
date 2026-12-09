@@ -28,7 +28,6 @@
   --dark-panel: #1f1d1d;
   --dark-current-bg: #433d3d;
   --dark-current-border: #544d4d;
-  --dark-current-shadow: rgba(0, 0, 0, 0.55);
   --dark-accent: #700;
   --dark-accent-light: #a00000;
   --dark-accent-dark: #5a0000;
@@ -329,7 +328,7 @@ ol.fandom.index.group h3 span.action {
 #outer #main ol li:has(.current) span {
   background: var(--dark-current-bg) !important;
   border: 1px solid var(--dark-current-border) !important;
-  box-shadow: inset 0 2px 4px var(--dark-current-shadow), inset 0 -3px 0 var(--dark-focus-ring) !important;
+  box-shadow: inset 0 -3px 0 var(--dark-focus-ring) !important;
   color: #fff !important;
 }
 
@@ -412,6 +411,31 @@ select {
 #main .work ul.actions li.download ul.secondary li a:focus {
   background-color: var(--dark-bg) !important;
   box-shadow: none !important;
+}
+
+#inner:has(#main.admin_posts-show, #main.admin_posts-index) nav#dashboard.admin.region {
+  background-color: var(--dark-panel) !important;
+  border: 1px solid var(--dark-border) !important;
+}
+
+#inner:has(#main.admin_posts-show, #main.admin_posts-index) nav#dashboard.admin.region ul.navigation.actions li a:hover {
+  background-color: var(--dark-surface) !important;
+}
+
+#outer #inner:has(#main.admin_posts-show, #main.admin_posts-index) nav#dashboard.admin.region ul.navigation.actions li .current {
+  background: var(--dark-surface) !important;
+  border-left-color: var(--dark-focus-ring) !important;
+  box-shadow: none !important;
+}
+
+#main:is(.admin_posts-show, .admin_posts-index) .primary.header.module,
+#main:is(.admin_posts-show, .admin_posts-index) .news.module.group {
+  border-color: var(--dark-divider) !important;
+}
+
+#main.admin_posts-index .primary.header.module > ul.navigation.actions form label {
+  background-image: none !important;
+  border: none !important;
 }
 
 #header #site_search {
